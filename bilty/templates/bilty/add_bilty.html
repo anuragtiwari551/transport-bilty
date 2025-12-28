@@ -1,0 +1,91 @@
+{% extends "bilty/base.html" %}
+{% block content %}
+
+<h3 class="mb-3">Add Bilty</h3>
+
+<form method="post" class="card p-4 shadow-sm">
+{% csrf_token %}
+
+<!-- Bilty No & Date -->
+<div class="row mb-3">
+    <div class="col-md-4">
+        <label class="form-label">Bilty No</label>
+        <input type="text" class="form-control" value="{{ bilty_no }}" readonly>
+    </div>
+    <div class="col-md-4">
+        <label class="form-label">Date</label>
+        <input type="date" name="date" class="form-control" required>
+    </div>
+</div>
+
+<!-- Consignor & Consignee -->
+<div class="row mb-3">
+    <div class="col-md-6">
+        <label class="form-label">Consignor</label>
+        <select name="consignor" class="form-select" required>
+            <option value="">-- Select Consignor --</option>
+            {% for c in consignors %}
+            <option value="{{ c.id }}">{{ c.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="col-md-6">
+        <label class="form-label">Consignee</label>
+        <select name="consignee" class="form-select" required>
+            <option value="">-- Select Consignee --</option>
+            {% for c in consignees %}
+            <option value="{{ c.id }}">{{ c.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+</div>
+
+<!-- Vehicle & Driver -->
+<div class="row mb-3">
+    <div class="col-md-6">
+        <label class="form-label">Vehicle No</label>
+        <select name="vehicle" class="form-select">
+            <option value="">-- Select Vehicle --</option>
+            {% for v in vehicles %}
+            <option value="{{ v.id }}">{{ v.vehicle_no }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="col-md-6">
+        <label class="form-label">Driver Name</label>
+        <select name="driver" class="form-select">
+            <option value="">-- Select Driver --</option>
+            {% for d in drivers %}
+            <option value="{{ d.id }}">{{ d.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+</div>
+
+<!-- Goods, Weight, Freight -->
+<div class="row mb-3">
+    <div class="col-md-4">
+        <label class="form-label">Goods</label>
+        <input type="text" name="goods" class="form-control">
+    </div>
+
+    <div class="col-md-4">
+        <label class="form-label">Weight</label>
+        <input type="number" step="0.01" name="weight" class="form-control">
+    </div>
+
+    <div class="col-md-4">
+        <label class="form-label">Freight</label>
+        <input type="number" step="0.01" name="freight" class="form-control">
+    </div>
+</div>
+
+<!-- Buttons -->
+<button type="submit" class="btn btn-success">💾 Save Bilty</button>
+<a href="/bilty/list/" class="btn btn-secondary">Cancel</a>
+
+</form>
+
+{% endblock %}

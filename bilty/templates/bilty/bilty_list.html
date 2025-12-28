@@ -1,0 +1,54 @@
+{% extends "bilty/base.html" %}
+{% block content %}
+
+<div class="d-flex justify-content-between mb-3">
+    <h3>Bilty List</h3>
+    <a href="/bilty/add/" class="btn btn-success">➕ Add New Bilty</a>
+</div>
+
+<table class="table table-bordered table-striped table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>LR No</th>
+            <th>Date</th>
+            <th>Consignor</th>
+            <th>Consignee</th>
+            <th>Vehicle</th>
+            <th>Driver</th>
+            <th>Goods</th>
+            <th>Weight</th>
+            <th>Freight</th>
+            <th width="260">Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for b in data %}
+        <tr>
+            <td>{{ b.bilty_no }}</td>
+            <td>{{ b.date }}</td>
+            <td>{{ b.consignor }}</td>
+            <td>{{ b.consignee }}</td>
+            <td>{{ b.vehicle|default:"-" }}</td>
+            <td>{{ b.driver|default:"-" }}</td>
+            <td>{{ b.goods }}</td>
+            <td>{{ b.weight }}</td>
+            <td>{{ b.freight }}</td>
+            <td>
+                <a href="/bilty/edit/{{ b.id }}/" class="btn btn-sm btn-primary">Edit</a>
+                <a href="/bilty/delete/{{ b.id }}/"
+                   class="btn btn-sm btn-danger"
+                   onclick="return confirm('Delete this bilty?')">Delete</a>
+                <a href="/bilty/print/{{ b.id }}/"
+                   class="btn btn-sm btn-secondary"
+                   target="_blank">Print</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="10" class="text-center">No Bilty Found</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}
